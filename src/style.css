@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
     --ink: #252c29;
@@ -7,8 +8,8 @@
     --lime: #d8e7a5;
     --line: #e4e9e2;
     --paper: #fbfcf8;
-    --font: 'DM Sans', 'Noto Sans KR', sans-serif;
-    --mono: 'DM Mono', monospace
+    --font: 'Pretendard Variable', Pretendard, 'Segoe UI', 'Malgun Gothic', sans-serif;
+    --mono: 'JetBrains Mono', 'D2Coding', Consolas, monospace
 }
 
 * {
@@ -626,6 +627,64 @@ footer>span {
     white-space: pre
 }
 
+.markdown .code-block {
+    margin: 20px 0
+}
+
+.markdown .code-block-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 8px 12px 0;
+    background: #202e27;
+    border-radius: 8px 8px 0 0
+}
+
+.markdown .code-copy-status {
+    color: #e3ebe1;
+    font-size: 13px
+}
+
+.markdown .code-copy-button {
+    border: 1px solid #86a796;
+    border-radius: 5px;
+    padding: 5px 10px;
+    background: #354b3c;
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer
+}
+
+.markdown .code-copy-button:hover {
+    background: #45634e
+}
+
+.markdown .code-copy-button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px
+}
+
+.markdown .code-copy-button:disabled {
+    cursor: wait
+}
+
+.markdown .code-block pre {
+    margin: 0;
+    padding-top: 12px;
+    border-radius: 0 0 8px 8px
+}
+
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .markdown .code-block-toolbar {
+    background: #101a14
+}
+
+html[data-theme="sepia"] .markdown .code-block-toolbar {
+    background: #30271f
+}
+
 .next {
     margin-top: 50px;
     border: 1px solid var(--line);
@@ -998,7 +1057,7 @@ footer>span {
     outline-offset: 2px
 }
 
-html[data-theme="dark"] {
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) {
     color-scheme: dark;
     --ink: #e7efe8;
     --muted: #a9b8ad;
@@ -1007,122 +1066,122 @@ html[data-theme="dark"] {
     --paper: #18231d
 }
 
-html[data-theme="dark"] .header {
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .header {
     background: #1d2b23
 }
 
-html[data-theme="dark"] .header nav,
-html[data-theme="dark"] .hero-copy>p,
-html[data-theme="dark"] .section-heading p,
-html[data-theme="dark"] .search-results>p,
-html[data-theme="dark"] .breadcrumbs,
-html[data-theme="dark"] footer p {
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .header nav,
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .hero-copy>p,
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .section-heading p,
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .search-results>p,
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .breadcrumbs,
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) footer p {
     color: #b4c3b8
 }
 
-html[data-theme="dark"] .card,
-html[data-theme="dark"] .result-card,
-html[data-theme="dark"] .search,
-html[data-theme="dark"] .header-search,
-html[data-theme="dark"] .button.secondary {
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .card,
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .result-card,
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .search,
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .header-search,
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .button.secondary {
     background: #233329;
     border-color: #41584a;
     color: #e3eee5
 }
 
-html[data-theme="dark"] .header-search button {
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .header-search button {
     background: #30483a;
     border-color: #41584a;
     color: #d4ead7
 }
 
-html[data-theme="dark"] .card p,
-html[data-theme="dark"] .result-card p,
-html[data-theme="dark"] .card-number,
-html[data-theme="dark"] .count,
-html[data-theme="dark"] .sidebar a,
-html[data-theme="dark"] .side-category {
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .card p,
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .result-card p,
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .card-number,
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .count,
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .sidebar a,
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .side-category {
     color: #b1c2b5
 }
 
-html[data-theme="dark"] .card-category,
-html[data-theme="dark"] .card-link,
-html[data-theme="dark"] .result-card span,
-html[data-theme="dark"] .result-card strong,
-html[data-theme="dark"] .next strong,
-html[data-theme="dark"] .doc-label,
-html[data-theme="dark"] .side-title {
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .card-category,
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .card-link,
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .result-card span,
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .result-card strong,
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .next strong,
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .doc-label,
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .side-title {
     color: #a7d8b5
 }
 
-html[data-theme="dark"] .hero-art,
-html[data-theme="dark"] .note {
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .hero-art,
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .note {
     background: #2b4232
 }
 
-html[data-theme="dark"] .hero-art:after {
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .hero-art:after {
     display: none
 }
 
-html[data-theme="dark"] .art-label,
-html[data-theme="dark"] .art-footer,
-html[data-theme="dark"] .art-footer strong,
-html[data-theme="dark"] .note p {
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .art-label,
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .art-footer,
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .art-footer strong,
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .note p {
     color: #c3d6c6
 }
 
-html[data-theme="dark"] .art-code {
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .art-code {
     background: #1d2c23;
     border-color: #4b6552;
     color: #d5e4d7
 }
 
-html[data-theme="dark"] .art-code .indent {
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .art-code .indent {
     color: #bad0bd
 }
 
-html[data-theme="dark"] .art-code b {
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .art-code b {
     color: #a7d8b5
 }
 
-html[data-theme="dark"] .art-code span {
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .art-code span {
     color: #e6b39a
 }
 
-html[data-theme="dark"] .markdown {
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .markdown {
     color: #d1dfd4
 }
 
-html[data-theme="dark"] .markdown a {
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .markdown a {
     color: #a6dcb5
 }
 
-html[data-theme="dark"] .markdown code {
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .markdown code {
     background: #30483a;
     color: #c7e9cd
 }
 
-html[data-theme="dark"] .markdown pre {
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .markdown pre {
     background: #101a14;
     color: #e3ebe1
 }
 
-html[data-theme="dark"] .markdown pre code {
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .markdown pre code {
     background: transparent;
     color: inherit
 }
 
-html[data-theme="dark"] .sidebar a.active {
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .sidebar a.active {
     background: #354f3e;
     color: #dbf1df
 }
 
-html[data-theme="dark"] .result-card .result-preview {
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .result-card .result-preview {
     color: #c3d5c6;
     border-color: #789984
 }
 
-html[data-theme="dark"] .next span {
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .next span {
     color: #b4c8b7
 }
 
@@ -1310,7 +1369,7 @@ html[data-theme="sepia"] .result-card .result-preview {
     text-align: right
 }
 
-html[data-theme="dark"] .markdown th {
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="dracula"]) .markdown th {
     background: #30483a;
     color: #e3eee5
 }
@@ -1428,3 +1487,146 @@ html[data-theme="sepia"] .markdown th {
         padding: 18px 0 0
     }
 }
+/* ===== Palette themes: ocean, lavender, midnight, dracula ===== */
+html[data-theme="ocean"] {
+    color-scheme: light;
+    --ink: #1f2d3d; --muted: #5f7389; --green: #0b6bcb; --line: #d8e4f0; --paper: #f5f9fd;
+    --surface: #ffffff; --surface-2: #eaf2fb; --accent-soft: #dcebfb; --code-bg: #0f2236; --code-ink: #dbe8f6; --warm: #f2a65a
+}
+html[data-theme="lavender"] {
+    color-scheme: light;
+    --ink: #2b2540; --muted: #7a7192; --green: #6d3fc4; --line: #e5def3; --paper: #faf8fe;
+    --surface: #ffffff; --surface-2: #f1ecfb; --accent-soft: #e6dcfa; --code-bg: #241b3d; --code-ink: #e8e0fa; --warm: #f0a36a
+}
+html[data-theme="midnight"] {
+    --ink: #e6edf7; --muted: #98a8bf; --green: #7cb7ff; --line: #263449; --paper: #0e1626;
+    --surface: #16233a; --surface-2: #121d31; --accent-soft: #1f3556; --code-bg: #080d18; --code-ink: #dbe6f5; --warm: #f2b27a
+}
+html[data-theme="dracula"] {
+    --ink: #f8f8f2; --muted: #b0b3c8; --green: #bd93f9; --line: #44475a; --paper: #282a36;
+    --surface: #313445; --surface-2: #21222c; --accent-soft: #44475a; --code-bg: #1e1f29; --code-ink: #f8f8f2; --warm: #ffb86c
+}
+html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .header { background: var(--surface-2) }
+html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .header nav, html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .hero-copy>p, html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .section-heading p, html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .search-results>p, html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .breadcrumbs, html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) footer p,
+html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .card p, html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .result-card p, html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .card-number, html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .count, html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .sidebar a, html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .side-category, html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .next span,
+html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .art-label, html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .art-footer, html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .art-footer strong, html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .note p { color: var(--muted) }
+html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .card, html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .result-card, html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .search, html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .header-search, html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .button.secondary {
+    background: var(--surface); border-color: var(--line); color: var(--ink)
+}
+html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .header-search button { background: var(--accent-soft); border-color: var(--line); color: var(--green) }
+html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .card-category, html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .card-link, html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .result-card span, html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .result-card strong, html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .next strong,
+html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .doc-label, html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .side-title, html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .art-code b { color: var(--green) }
+html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .hero-art, html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .note { background: var(--accent-soft) }
+html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .hero-art:after { display: none }
+html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .art-code { background: var(--code-bg); border-color: var(--line); color: var(--code-ink) }
+html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .art-code .indent { color: var(--code-ink) }
+html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .art-code span { color: var(--warm) }
+html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .markdown { color: var(--ink) }
+html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .markdown a { color: var(--green) }
+html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .markdown code { background: var(--accent-soft); color: var(--green) }
+html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .markdown pre { background: var(--code-bg); color: var(--code-ink) }
+html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .markdown pre code { background: transparent; color: inherit }
+html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .markdown th { background: var(--surface-2); color: var(--ink) }
+html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .sidebar a.active { background: var(--accent-soft); color: var(--green) }
+html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .result-card .result-preview { color: var(--muted); border-color: var(--green) }
+html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .button.primary { background: var(--green); color: var(--paper) }
+html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .markdown .code-block-toolbar { background: var(--surface-2); border-color: var(--line); color: var(--muted) }
+html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .markdown .code-copy-button { background: var(--surface); border-color: var(--line); color: var(--ink) }
+html:is([data-theme="ocean"], [data-theme="lavender"], [data-theme="midnight"], [data-theme="dracula"]) .doc-nav .next { background: var(--surface); border-color: var(--line) }
+/* ===== UI refresh: typography, layout, new components ===== */
+::selection { background: var(--green); color: var(--paper) }
+body { font-size: 16px; line-height: 1.7; letter-spacing: -.005em }
+.header { position: sticky; top: 0; z-index: 30; backdrop-filter: saturate(1.4) blur(10px) }
+.markdown { font-size: 16.5px; line-height: 1.9 }
+.markdown h2 { margin-top: 2.6em; padding-bottom: .35em; border-bottom: 1px solid var(--line); scroll-margin-top: 96px }
+.markdown h3 { padding-left: 12px; border-left: 4px solid var(--green); scroll-margin-top: 96px }
+.markdown pre { border-radius: 12px; box-shadow: 0 6px 18px rgba(0, 0, 0, .12) }
+.markdown pre code { font-family: var(--mono); font-size: 13.5px; line-height: 1.75 }
+.card { border-radius: 14px; position: relative; overflow: hidden }
+.card:before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--green); opacity: 0; transition: opacity .2s }
+.card:hover:before { opacity: 1 }
+.card:hover { box-shadow: 0 12px 28px rgba(0, 0, 0, .12) }
+.card.is-done:after { content: "✓ 완료"; position: absolute; right: 14px; bottom: 14px; padding: 2px 10px; border-radius: 999px; background: var(--green); color: var(--paper); font-size: 11px; font-weight: 700 }
+.button { border-radius: 999px }
+.parts { display: flex; flex-direction: column; gap: 44px; margin-top: 28px }
+.part-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap }
+.part-number { font-family: var(--mono); color: var(--green); font-weight: 600 }
+.part-title { margin: 0; font-size: 22px }
+.part-progress { margin-left: auto; font-size: 13px; color: var(--muted) }
+.part-bar { height: 5px; margin: 10px 0 18px; border-radius: 99px; background: var(--line); overflow: hidden }
+.part-bar > span { display: block; height: 100%; width: 0; background: var(--green); transition: width .4s }
+.progress-summary { margin: 0 0 8px; font-weight: 600; color: var(--green) }
+.sidebar a.is-done:after { content: " ✓"; color: var(--green); font-weight: 700 }
+.mark-read { display: block; margin: 40px 0 8px; padding: 12px 20px; border: 1px solid var(--green); border-radius: 999px; background: transparent; color: var(--green); font-weight: 600; cursor: pointer }
+.mark-read[aria-pressed="true"] { background: var(--green); color: var(--paper) }
+.code-run-button { margin-left: 8px; padding: 4px 12px; border: 1px solid var(--green); border-radius: 6px; background: transparent; color: var(--green); font-size: 12px; cursor: pointer }
+.code-run-button:hover { background: var(--green); color: var(--paper) }
+.tok-comment { color: #7f8c9a; font-style: italic }
+.tok-string { color: #a5d6a7 }
+.tok-keyword { color: #ff8fa3 }
+.tok-type { color: #7fd1ff }
+.tok-function { color: #ffd479 }
+.tok-macro { color: #d7a8ff }
+.tok-number { color: #ffb48a }
+.tok-attr { color: #c0b5ff }
+.tok-lifetime { color: #ff9ecb }
+.toc { display: none }
+.toc-title { margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--muted) }
+.toc ol, .toc-inline ol { list-style: none; margin: 0; padding: 0 }
+.toc a { display: block; padding: 5px 10px; border-left: 2px solid var(--line); font-size: 13px; line-height: 1.45; color: var(--muted) }
+.toc .toc-sub a { padding-left: 22px }
+.toc a:hover { color: var(--ink) }
+.toc a.active { border-left-color: var(--green); color: var(--green); font-weight: 600 }
+.toc-inline { margin: 0 0 28px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px }
+.toc-inline summary { cursor: pointer; font-weight: 600 }
+.toc-inline a { display: block; padding: 6px 4px; font-size: 14px; color: var(--muted) }
+.toc-inline .toc-sub a { padding-left: 18px }
+@media (min-width: 1320px) {
+    .doc-layout { max-width: 1440px; grid-template-columns: 230px minmax(0, 1fr) 220px; grid-template-areas: "navigation article toc"; gap: 56px }
+    .doc-layout .toc { display: block; grid-area: toc; position: sticky; top: 96px; align-self: start; max-height: calc(100vh - 120px); overflow-y: auto; padding-top: 46px }
+    .doc-layout.is-sidebar-collapsed { grid-template-columns: minmax(0, 1fr) 220px; grid-template-areas: "navigation navigation" "article toc" }
+    .toc-inline { display: none }
+}
+@media (max-width: 800px) {
+    .header { position: static }
+    .markdown { font-size: 16px; line-height: 1.85 }
+    .markdown pre { margin-left: -12px; margin-right: -12px; border-radius: 0; padding: 16px 14px }
+    .part-progress { margin-left: 0; width: 100% }
+    .cards { grid-template-columns: 1fr }
+}
+.doc-navigation { top: 90px }
+@media (max-width: 800px) { .doc-navigation { top: 0 } }
+
+#theme-select { min-width: 190px }
+
+/* header/layout fit */
+html, body { max-width: 100%; overflow-x: clip }
+.header-inner { box-sizing: border-box; width: 100%; gap: 16px }
+.header-inner > * { min-width: 0 }
+.header-search { flex: 0 1 330px }
+.header-search input { min-width: 0; width: 100% }
+#theme-select { min-width: 0; width: 160px; max-width: 100% }
+@media (max-width: 1280px) { .header nav a:last-child { display: none } .header-inner { padding: 0 24px } }
+@media (max-width: 900px) { #theme-select { width: 120px } .header-inner { padding: 0 16px } }
+
+/* TOC gap */
+@media (min-width: 1320px) {
+    .doc-layout { grid-template-columns: 230px minmax(0, 780px) 220px; justify-content: center; gap: 48px }
+    .doc-layout.is-sidebar-collapsed { grid-template-columns: minmax(0, 780px) 220px }
+}
+
+/* sidebar refresh */
+.sidebar { scrollbar-width: thin; scrollbar-color: var(--line) transparent }
+.sidebar::-webkit-scrollbar { width: 6px }
+.sidebar::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px }
+.sidebar .back-link { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px 4px 0; font-weight: 500; transition: color .15s }
+.sidebar .back-link:hover { color: var(--green); background: none }
+.side-title { margin: 18px 0 6px; font-size: 15px; font-weight: 700; letter-spacing: -.01em; color: var(--ink) }
+.side-category { display: flex; align-items: center; gap: 8px; margin: 22px 0 6px; padding: 0 12px 0 10px; font: 600 11px var(--font); letter-spacing: .02em; color: var(--muted) }
+.side-category::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); opacity: .55; flex: none }
+.sidebar a:not(.back-link) { position: relative; margin: 1px 0; padding: 7px 12px 7px 14px; font-size: 13.5px; line-height: 1.4; color: var(--muted); border-radius: 8px; transition: background .15s, color .15s }
+.sidebar a:not(.back-link):hover { background: color-mix(in srgb, var(--green) 8%, transparent); color: var(--ink) }
+.sidebar a.active { font-weight: 600; background: color-mix(in srgb, var(--green) 12%, transparent) }
+.sidebar a.active::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 3px; background: var(--green) }
+.sidebar a.is-done::after { float: right; margin-left: 8px; font-size: 12px; opacity: .8 }
+.side-bottom { margin: 28px 0 0; padding: 16px 12px 0 }

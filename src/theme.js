@@ -1,6 +1,6 @@
 (() => {
     const key = 'rust-study-theme';
-    const themes = new Set(['light', 'dark', 'sepia']);
+    const themes = new Set(['light', 'dark', 'sepia', 'ocean', 'lavender', 'midnight', 'dracula']);
     let theme = 'light';
     try {
         const saved = localStorage.getItem(key);

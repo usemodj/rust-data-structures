@@ -96,6 +96,13 @@ static DOCUMENTS: &[Document] = &[
         markdown: include_str!("../docs/binary-search-tree.md"),
     },
     Document {
+        slug: "red-black-tree",
+        title: "레드-블랙 트리",
+        category: "자료구조",
+        description: "색상과 회전으로 균형을 유지하는 이진 탐색 트리",
+        markdown: include_str!("../docs/red-black-tree.md"),
+    },
+    Document {
         slug: "graph-representations",
         title: "그래프 표현",
         category: "자료구조",
@@ -232,6 +239,10 @@ fn app() -> Router {
         .route("/style.css", get(stylesheet))
         .route("/theme.js", get(theme_script))
         .route("/sidebar.js", get(sidebar_script))
+        .route("/copy-code.js", get(copy_code_script))
+        .route("/highlight.js", get(|| async { script(include_str!("highlight.js")) }))
+        .route("/doc-extras.js", get(|| async { script(include_str!("doc-extras.js")) }))
+        .route("/progress.js", get(|| async { script(include_str!("progress.js")) }))
         .route("/assets/dijkstra-algorithm-steps.png", get(dijkstra_algorithm_image))
         .route("/assets/dijkstra-shortest-path-diagram.png", get(dijkstra_shortest_path_diagram))
         .route("/assets/{filename}", get(diagram))
@@ -254,11 +265,25 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 async fn home() -> Html<String> {
     let mut cards = String::new();
-    for (index, doc) in DOCUMENTS.iter().enumerate() {
+    for (part, category) in ["자료구조", "알고리즘"].iter().enumerate() {
+        let group: Vec<_> = DOCUMENTS
+            .iter()
+            .enumerate()
+            .filter(|(_, doc)| doc.category == *category)
+            .collect();
         cards.push_str(&format!(
-            "<a class=\"card\" href=\"/docs/{}\" data-search=\"{} {} {}\"><span class=\"card-top\"><span class=\"card-number\">{:02}</span><span class=\"card-arrow\" aria-hidden=\"true\">↗</span></span><span class=\"card-category\">{}</span><h3>{}</h3><p>{}</p><span class=\"card-link\">문서 읽기 <span aria-hidden=\"true\">→</span></span></a>",
-            doc.slug, doc.title, doc.category, doc.description, index + 1, doc.category, doc.title, doc.description
+            "<section class=\"part-group\"><div class=\"part-head\"><span class=\"part-number\">{:02}</span><h3 class=\"part-title\">{}</h3><span class=\"part-progress\">0 / {} 완료</span></div><div class=\"part-bar\" aria-hidden=\"true\"><span></span></div><div class=\"cards\">",
+            part + 1,
+            category,
+            group.len()
         ));
+        for (index, doc) in group {
+            cards.push_str(&format!(
+                "<a class=\"card\" href=\"/docs/{}\" data-slug=\"{}\" data-search=\"{} {} {}\"><span class=\"card-top\"><span class=\"card-number\">{:02}</span><span class=\"card-arrow\" aria-hidden=\"true\">↗</span></span><span class=\"card-category\">{}</span><h3>{}</h3><p>{}</p><span class=\"card-link\">문서 읽기 <span aria-hidden=\"true\">→</span></span></a>",
+                doc.slug, doc.slug, doc.title, doc.category, doc.description, index + 1, doc.category, doc.title, doc.description
+            ));
+        }
+        cards.push_str("</div></section>");
     }
     let count = format!("{:02}", DOCUMENTS.len());
     let content = format!(
@@ -268,11 +293,11 @@ async fn home() -> Html<String> {
         <p>개념부터 코드까지, 한 걸음씩. Rust로 직접 만들고 테스트하며 자료구조와 알고리즘을 익혀보세요.</p>
         <div class="hero-actions"><a class="button primary" href="/docs/vec">학습 시작하기 <span aria-hidden="true">↗</span></a><a class="button secondary" href="#topics">전체 주제 보기 <span aria-hidden="true">↓</span></a></div></div>
         <div class="hero-art" aria-hidden="true"><div class="art-label">THE BUILDING BLOCKS <span>01 — {count}</span></div><div class="art-code"><div><i></i><i></i><i></i></div><p><span>let</span> curiosity = <b>vec!</b>[</p><p class="indent">"자료구조",</p><p class="indent">"알고리즘",</p><p class="indent">"Rust 🦀",</p><p>];</p></div><div class="art-footer"><span>LEARN BY BUILDING</span><strong>RUST / 101</strong></div></div></section>
-        <section class="topics" id="topics"><div class="section-heading"><div><span class="eyebrow muted">EXPLORE THE NOTES</span><h2>무엇을 배워볼까요?</h2><p>필요한 주제부터 편하게 시작하세요.</p></div><span class="count">{count}개의 학습 노트</span></div>
+        <section class="topics" id="topics"><div class="section-heading"><div><span class="eyebrow muted">EXPLORE THE NOTES</span><h2>무엇을 배워볼까요?</h2><p>필요한 주제부터 편하게 시작하세요.</p></div><span class="count">{count}개의 학습 노트</span></div><p id="progress-summary" class="progress-summary" aria-live="polite"></p>
         <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="주제 검색하기 (예: Vec, 탐색)" aria-label="주제 검색"></label>
-        <div class="cards">{cards}</div><p id="no-results" class="no-results" hidden>검색 결과가 없습니다. 다른 검색어를 입력해 보세요.</p></section>
+        <div class="parts">{cards}</div><p id="no-results" class="no-results" hidden>검색 결과가 없습니다. 다른 검색어를 입력해 보세요.</p></section>
         <section class="note"><span class="note-icon">✳</span><div><strong>직접 실행하며 배워보세요.</strong><p>모든 노트에는 설명과 함께 실행 가능한 예제, 테스트, 참고자료가 담겨 있습니다.</p></div></section>
-        <script>const s=document.querySelector('#search');const cards=[...document.querySelectorAll('.card')];s.addEventListener('input',()=>{{const q=s.value.trim().toLowerCase();let n=0;cards.forEach(c=>{{const match=c.dataset.search.toLowerCase().includes(q);c.hidden=!match;if(match)n++}});document.querySelector('#no-results').hidden=n!==0}});</script>
+        <script>const s=document.querySelector('#search');const cards=[...document.querySelectorAll('.card')];s.addEventListener('input',()=>{{const q=s.value.trim().toLowerCase();let n=0;cards.forEach(c=>{{const match=c.dataset.search.toLowerCase().includes(q);c.hidden=!match;if(match)n++}});document.querySelectorAll('.part-group').forEach(g=>{{g.hidden=![...g.querySelectorAll('.card')].some(c=>!c.hidden)}});document.querySelector('#no-results').hidden=n!==0}});</script><script src="/progress.js" defer></script>
     "##
     );
     Html(layout("홈", &content, None))
@@ -457,7 +482,7 @@ async fn document(Path(slug): Path<String>) -> impl IntoResponse {
                 .unwrap();
             let navigation = document_navigation(index);
             let content = format!(
-                "<div class=\"doc-layout\"><div class=\"doc-navigation\"><div class=\"doc-toolbar\"><button id=\"sidebar-toggle\" class=\"sidebar-toggle\" type=\"button\" aria-controls=\"docs-sidebar\" aria-expanded=\"true\" hidden>메뉴 접기</button></div>{}</div><article class=\"article\"><div class=\"breadcrumbs\"><a href=\"/\">홈</a><span>/</span><span>{}</span></div><div class=\"doc-label\"><span class=\"dot\"></span> {} · 학습 노트 {:02}</div><div class=\"markdown\">{}</div>{}</article></div><script src=\"/sidebar.js\" defer></script>",
+                "<div class=\"doc-layout\"><div class=\"doc-navigation\"><div class=\"doc-toolbar\"><button id=\"sidebar-toggle\" class=\"sidebar-toggle\" type=\"button\" aria-controls=\"docs-sidebar\" aria-expanded=\"true\" hidden>메뉴 접기</button></div>{}</div><article class=\"article\"><div class=\"breadcrumbs\"><a href=\"/\">홈</a><span>/</span><span>{}</span></div><div class=\"doc-label\"><span class=\"dot\"></span> {} · 학습 노트 {:02}</div><div class=\"markdown\">{}</div>{}</article></div><script src=\"/sidebar.js\" defer></script><script src=\"/copy-code.js\" defer></script><script src=\"/highlight.js\" defer></script><script src=\"/doc-extras.js\" defer></script><script src=\"/progress.js\" defer></script>",
                 sidebar(Some(doc.slug)),
                 doc.category,
                 doc.category,
@@ -481,6 +506,13 @@ fn document_navigation(index: usize) -> String {
     format!("<nav class=\"doc-nav\" aria-label=\"학습 노트 이동\">{previous}{next}</nav>")
 }
 
+fn script(source: &'static str) -> impl IntoResponse {
+    (
+        [(header::CONTENT_TYPE, "text/javascript; charset=utf-8")],
+        source,
+    )
+}
+
 async fn stylesheet() -> impl IntoResponse {
     (
         [(header::CONTENT_TYPE, "text/css; charset=utf-8")],
@@ -499,6 +531,13 @@ async fn sidebar_script() -> impl IntoResponse {
     (
         [(header::CONTENT_TYPE, "text/javascript; charset=utf-8")],
         include_str!("sidebar.js"),
+    )
+}
+
+async fn copy_code_script() -> impl IntoResponse {
+    (
+        [(header::CONTENT_TYPE, "text/javascript; charset=utf-8")],
+        include_str!("copy-code.js"),
     )
 }
 
@@ -584,7 +623,7 @@ fn sidebar(active: Option<&str>) -> String {
 fn layout(title: &str, content: &str, search_query: Option<&str>) -> String {
     let search_value = markdown::escape(search_query.unwrap_or(""));
     format!(
-        r#"<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Rust로 배우는 자료구조와 알고리즘 학습 노트"><title>{} | Rust 자료구조 노트</title><script src="/theme.js"></script><link rel="stylesheet" href="/style.css"></head><body><header class="header"><div class="header-inner"><a class="brand" href="/"><span class="brand-mark">R<span>.</span></span><span>RUST<span class="brand-light"> / STUDY NOTES</span></span></a><form class="header-search" action="/search" method="get" role="search"><label class="sr-only" for="global-search">문서 검색</label><input id="global-search" type="search" name="q" placeholder="문서 검색" value="{search_value}" maxlength="200"><button type="submit">검색</button></form><div class="theme-control"><label class="sr-only" for="theme-select">화면 테마</label><select id="theme-select" aria-label="화면 테마"><option value="light">밝은 테마</option><option value="dark">어두운 테마</option><option value="sepia">따뜻한 테마</option></select></div><nav aria-label="주 메뉴"><a href="/#topics">학습 노트</a><a href="https://doc.rust-lang.org/book/" target="_blank" rel="noopener noreferrer">Rust 공식 문서 ↗</a></nav></div></header><main>{}</main><footer><div><a class="brand footer-brand" href="/"><span class="brand-mark">R<span>.</span></span><span>RUST<span class="brand-light"> / STUDY NOTES</span></span></a><p>Rust로 배우는 자료구조와 알고리즘.</p></div><span>BUILT FOR CURIOUS MINDS · RUST</span></footer></body><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({{ startOnLoad: true, theme: 'default' }}); mermaid.contentLoaded();</script></html>"#,
+        r#"<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Rust로 배우는 자료구조와 알고리즘 학습 노트"><title>{} | Rust 자료구조 노트</title><script src="/theme.js"></script><link rel="stylesheet" href="/style.css"></head><body><header class="header"><div class="header-inner"><a class="brand" href="/"><span class="brand-mark">R<span>.</span></span><span>RUST<span class="brand-light"> / STUDY NOTES</span></span></a><form class="header-search" action="/search" method="get" role="search"><label class="sr-only" for="global-search">문서 검색</label><input id="global-search" type="search" name="q" placeholder="문서 검색" value="{search_value}" maxlength="200"><button type="submit">검색</button></form><div class="theme-control"><label class="sr-only" for="theme-select">화면 테마</label><select id="theme-select" aria-label="화면 테마"><option value="light">밝은 테마</option><option value="dark">어두운 테마</option><option value="sepia">따뜻한 테마</option><option value="ocean">오션 (밝은 파랑)</option><option value="lavender">라벤더 (밝은 보라)</option><option value="midnight">미드나이트 (어두운 파랑)</option><option value="dracula">드라큘라 (어두운 보라)</option></select></div><nav aria-label="주 메뉴"><a href="/#topics">학습 노트</a><a href="https://doc.rust-lang.org/book/" target="_blank" rel="noopener noreferrer">Rust 공식 문서 ↗</a></nav></div></header><main>{}</main><footer><div><a class="brand footer-brand" href="/"><span class="brand-mark">R<span>.</span></span><span>RUST<span class="brand-light"> / STUDY NOTES</span></span></a><p>Rust로 배우는 자료구조와 알고리즘.</p></div><span>BUILT FOR CURIOUS MINDS · RUST</span></footer></body><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({{ startOnLoad: true, theme: 'default' }}); mermaid.contentLoaded();</script></html>"#,
         markdown::escape(title),
         content
     )
@@ -758,6 +797,72 @@ mod tests {
             .into_response();
         assert_eq!(response.status(), StatusCode::NOT_FOUND);
         assert!(diagrams::get("/assets/../btree-map.svg").is_none());
+    }
+
+    #[tokio::test]
+    async fn red_black_tree_note_is_rendered_and_searchable() {
+        let response = document(Path("red-black-tree".into())).await.into_response();
+        assert_eq!(response.status(), StatusCode::OK);
+        let body = axum::body::to_bytes(response.into_body(), usize::MAX)
+            .await
+            .unwrap();
+        let html = String::from_utf8(body.to_vec()).unwrap();
+        assert!(html.contains("레드-블랙 트리"));
+        assert!(html.contains("<img src=\"/assets/red-black-tree.svg\""));
+        assert!(html.contains("예시로 보는 전체 상태 변화"));
+        assert!(html.contains("fn delete_at"));
+        let (_, Html(results)) = search_documents(RawQuery(Some("q=LLRB".into()))).await;
+        assert!(results.contains("href=\"/docs/red-black-tree\""));
+    }
+
+    #[tokio::test]
+    async fn red_black_tree_rotations_diagram_is_rendered_and_served() {
+        let response = document(Path("red-black-tree".into())).await.into_response();
+        let body = axum::body::to_bytes(response.into_body(), usize::MAX)
+            .await
+            .unwrap();
+        let html = String::from_utf8(body.to_vec()).unwrap();
+        assert!(html.contains("<img src=\"/assets/red-black-tree-rotations.svg\" alt=\"왼쪽 회전"));
+        assert!(html.contains("<code>40</code>의 왼쪽 부분 트리"));
+        assert!(html.contains("<code>20</code>의 오른쪽 부분 트리"));
+
+        let svg = diagrams::get("/assets/red-black-tree-rotations.svg").unwrap();
+        assert!(svg.contains("<title") && svg.contains("<desc"));
+        assert!(svg.contains("rotate_left(20)") && svg.contains("rotate_right(40)"));
+        assert!(svg.contains("A → 20 → B → 40 → C"));
+        let response = diagram(Path("red-black-tree-rotations.svg".into()))
+            .await
+            .into_response();
+        assert_eq!(response.status(), StatusCode::OK);
+        assert_eq!(
+            response.headers().get(header::CONTENT_TYPE).unwrap(),
+            "image/svg+xml; charset=utf-8"
+        );
+    }
+
+    #[tokio::test]
+    async fn red_black_tree_insert_and_remove_diagrams_are_rendered_and_served() {
+        let response = document(Path("red-black-tree".into())).await.into_response();
+        let body = axum::body::to_bytes(response.into_body(), usize::MAX)
+            .await
+            .unwrap();
+        let html = String::from_utf8(body.to_vec()).unwrap();
+
+        for (filename, heading) in [
+            ("red-black-tree-insert.svg", "insert(30)"),
+            ("red-black-tree-remove.svg", "remove(10)"),
+        ] {
+            let path = format!("/assets/{filename}");
+            assert!(html.contains(&format!("<img src=\"{path}\" alt=\"")));
+            let svg = diagrams::get(&path).unwrap();
+            assert!(svg.contains("<title") && svg.contains("<desc") && svg.contains(heading));
+            let response = diagram(Path(filename.into())).await.into_response();
+            assert_eq!(response.status(), StatusCode::OK);
+            assert_eq!(
+                response.headers().get(header::CONTENT_TYPE).unwrap(),
+                "image/svg+xml; charset=utf-8"
+            );
+        }
     }
 
     #[test]
@@ -1126,6 +1231,22 @@ mod tests {
         assert!(html.contains("aria-controls=\"docs-sidebar\" aria-expanded=\"true\" hidden"));
         assert!(html.contains("<script src=\"/sidebar.js\" defer></script>"));
         let script = sidebar_script().await.into_response();
+        assert_eq!(
+            script.headers().get(header::CONTENT_TYPE).unwrap(),
+            "text/javascript; charset=utf-8"
+        );
+    }
+
+    #[tokio::test]
+    async fn document_loads_copy_code_script() {
+        let response = document(Path("vec".to_owned())).await.into_response();
+        let bytes = axum::body::to_bytes(response.into_body(), usize::MAX)
+            .await
+            .unwrap();
+        let html = std::str::from_utf8(&bytes).unwrap();
+        assert!(html.contains("<pre><code"));
+        assert!(html.contains("<script src=\"/copy-code.js\" defer></script>"));
+        let script = copy_code_script().await.into_response();
         assert_eq!(
             script.headers().get(header::CONTENT_TYPE).unwrap(),
             "text/javascript; charset=utf-8"

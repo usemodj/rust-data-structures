@@ -12,6 +12,12 @@ pub fn get(path: &str) -> Option<&'static str> {
         "/assets/btree-set.svg" => Some(include_str!("diagrams/btree-set.svg")),
         "/assets/union-find.svg" => Some(include_str!("diagrams/union-find.svg")),
         "/assets/binary-search-tree.svg" => Some(include_str!("diagrams/binary-search-tree.svg")),
+        "/assets/red-black-tree.svg" => Some(include_str!("diagrams/red-black-tree.svg")),
+        "/assets/red-black-tree-rotations.svg" => {
+            Some(include_str!("diagrams/red-black-tree-rotations.svg"))
+        }
+        "/assets/red-black-tree-insert.svg" => Some(include_str!("diagrams/red-black-tree-insert.svg")),
+        "/assets/red-black-tree-remove.svg" => Some(include_str!("diagrams/red-black-tree-remove.svg")),
         "/assets/bst-traversals.svg" => Some(include_str!("diagrams/bst-traversals.svg")),
         "/assets/bst-extra-traversals.svg" => {
             Some(include_str!("diagrams/bst-extra-traversals.svg"))

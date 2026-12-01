@@ -7,7 +7,7 @@ pub fn render(source: &str) -> String {
     let mut code_buffer = String::new();
     let mut in_list = false;
     let mut paragraph = String::new();
-
+    let mut section = 0usize;
     fn flush_paragraph(html: &mut String, paragraph: &mut String) {
         if !paragraph.is_empty() {
             html.push_str("<p>");
@@ -130,7 +130,15 @@ pub fn render(source: &str) -> String {
                 html.push_str("</ul>\n");
                 in_list = false;
             }
-            html.push_str(&format!("<h{level}>{}</h{level}>\n", inline(text)));
+            if level == 2 || level == 3 {
+                section += 1;
+                html.push_str(&format!(
+                    "<h{level} id=\"sec-{section}\">{}</h{level}>\n",
+                    inline(text)
+                ));
+            } else {
+                html.push_str(&format!("<h{level}>{}</h{level}>\n", inline(text)));
+            }
         } else if let Some(item) = trimmed.strip_prefix("- ") {
             flush_paragraph(&mut html, &mut paragraph);
             if !in_list {
@@ -506,10 +514,10 @@ mod tests {
     fn renders_sorting_guide_examples_and_comparison_table() {
         let html = render(include_str!("../docs/sorting.md"));
         assert!(html.contains("<img src=\"/assets/sorting.svg\""));
-        assert!(html.contains("<h2>정렬을 선택할 때</h2>"));
+        assert!(html.contains("정렬을 선택할 때</h2>"));
         assert!(html.contains("<div class=\"table-scroll\""));
-        assert!(html.contains("<h2>실용 예제 1: 안정 정렬과 복합 기준</h2>"));
-        assert!(html.contains("<h2>실용 예제 2: 부동소수점과 NaN 정렬</h2>"));
+        assert!(html.contains("실용 예제 1: 안정 정렬과 복합 기준</h2>"));
+        assert!(html.contains("실용 예제 2: 부동소수점과 NaN 정렬</h2>"));
         assert!(html.contains("sort_unstable_by_key"));
         assert!(html.contains("f64::total_cmp"));
     }
@@ -560,6 +568,16 @@ mod tests {
             assert!(!render(source).contains("<img"));
         }
         assert!(!render("```rust\n![x](/assets/btree-map.svg)\n```").contains("<img"));
+    }
+
+    #[test]
+    fn h2_and_h3_get_sequential_ids_for_the_table_of_contents() {
+        let html = render("# 제목\n\n## 하나\n\n### 둘\n\n#### 셋\n\n## 넷\n");
+        assert!(html.contains("<h1>제목</h1>"));
+        assert!(html.contains("<h2 id=\"sec-1\">하나</h2>"));
+        assert!(html.contains("<h3 id=\"sec-2\">둘</h3>"));
+        assert!(html.contains("<h4>셋</h4>"));
+        assert!(html.contains("<h2 id=\"sec-3\">넷</h2>"));
     }
 
     #[test]

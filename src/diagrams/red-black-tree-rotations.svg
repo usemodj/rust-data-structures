@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 670" role="img" aria-labelledby="title desc">
+  <title id="title">레드-블랙 트리의 왼쪽 회전과 오른쪽 회전</title>
+  <desc id="desc">왼쪽 회전 전에는 검정 20의 왼쪽에 A, 오른쪽에 빨강 40이 있고 40 아래에 B와 C가 있다. 회전 후 검정 40의 왼쪽에는 빨강 20, 오른쪽에는 C가 있으며 20 아래에 A와 B가 있다. 오른쪽 회전 전에는 검정 40의 왼쪽에 빨강 20, 오른쪽에 C가 있고 20 아래에 A와 B가 있다. 회전 후 검정 20의 왼쪽에는 A, 오른쪽에는 빨강 40이 있으며 40 아래에 B와 C가 있다. A, B, C는 부분 트리이며 두 회전 모두 중위 순서는 A, 20, B, 40, C이다.</desc>
+  <rect width="1000" height="670" rx="18" fill="#f1faf4"/>
+  <text x="500" y="38" text-anchor="middle" font-size="24" font-weight="700" fill="#174c38">회전 전후의 연결과 색상</text>
+  <text x="500" y="66" text-anchor="middle" font-size="16" fill="#31554a">A, B, C는 부분 트리 · B는 회전할 때 이동하는 가운데 부분 트리</text>
+  <g fill="#fff" stroke="#bfd7c7" stroke-width="2">
+    <rect x="20" y="115" width="445" height="220" rx="12"/><rect x="535" y="115" width="445" height="220" rx="12"/>
+    <rect x="20" y="400" width="445" height="220" rx="12"/><rect x="535" y="400" width="445" height="220" rx="12"/>
+  </g>
+  <g text-anchor="middle" font-weight="700" fill="#174c38">
+    <text x="500" y="102" font-size="19">rotate_left(20)</text>
+    <text x="242" y="143" font-size="16">회전 전</text><text x="758" y="143" font-size="16">회전 후</text>
+    <text x="500" y="387" font-size="19">rotate_right(40)</text>
+    <text x="242" y="428" font-size="16">회전 전</text><text x="758" y="428" font-size="16">회전 후</text>
+  </g>
+  <g stroke="#668779" stroke-width="3" fill="none">
+    <path d="M175 178L90 236M175 178L260 236M260 246L215 296M260 246L305 296"/>
+    <path d="M820 178L735 236M820 178L905 236M735 246L690 296M735 246L780 296"/>
+    <path d="M260 463L175 521M260 463L345 521M175 531L130 581M175 531L220 581"/>
+    <path d="M740 463L655 521M740 463L825 521M825 531L780 581M825 531L870 581"/>
+    <path d="M475 225H520M510 215L520 225L510 235M475 510H520M510 500L520 510L510 520"/>
+  </g>
+  <g fill="#dceee3" stroke="#668779" stroke-width="2">
+    <path d="M90 224L70 258H110Z"/><path d="M215 284L195 318H235Z"/><path d="M305 284L285 318H325Z"/>
+    <path d="M690 284L670 318H710Z"/><path d="M780 284L760 318H800Z"/><path d="M905 224L885 258H925Z"/>
+    <path d="M130 569L110 603H150Z"/><path d="M220 569L200 603H240Z"/><path d="M345 509L325 543H365Z"/>
+    <path d="M655 509L635 543H675Z"/><path d="M780 569L760 603H800Z"/><path d="M870 569L850 603H890Z"/>
+  </g>
+  <g fill="#253b37" stroke="#162b26" stroke-width="2">
+    <circle cx="175" cy="175" r="23"/><circle cx="820" cy="175" r="23"/>
+    <circle cx="260" cy="460" r="23"/><circle cx="740" cy="460" r="23"/>
+  </g>
+  <g fill="#bf3e3e" stroke="#922929" stroke-width="2">
+    <circle cx="260" cy="235" r="23"/><circle cx="735" cy="235" r="23"/>
+    <circle cx="175" cy="520" r="23"/><circle cx="825" cy="520" r="23"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-size="15" font-weight="700">
+    <text x="175" y="180">20B</text><text x="260" y="240">40R</text>
+    <text x="820" y="180">40B</text><text x="735" y="240">20R</text>
+    <text x="260" y="465">40B</text><text x="175" y="525">20R</text>
+    <text x="740" y="465">20B</text><text x="825" y="525">40R</text>
+  </g>
+  <g fill="#174c38" text-anchor="middle" font-size="16" font-weight="700">
+    <text x="90" y="253">A</text><text x="215" y="313">B</text><text x="305" y="313">C</text>
+    <text x="690" y="313">A</text><text x="780" y="313">B</text><text x="905" y="253">C</text>
+    <text x="130" y="598">A</text><text x="220" y="598">B</text><text x="345" y="538">C</text>
+    <text x="655" y="538">A</text><text x="780" y="598">B</text><text x="870" y="598">C</text>
+  </g>
+  <text x="500" y="653" text-anchor="middle" font-size="17" fill="#31554a">노드 B = 검정 · 노드 R = 빨강 · 중위 순서: A → 20 → B → 40 → C</text>
+</svg>

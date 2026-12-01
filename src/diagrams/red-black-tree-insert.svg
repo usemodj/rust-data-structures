@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 630" role="img" aria-labelledby="title desc">
+  <title id="title">레드-블랙 트리 insert(30) 동작</title>
+  <desc id="desc">첫 단계는 검정 20의 왼쪽에 빨강 10이 있다. 둘째 단계는 20의 오른쪽 빈 자리에 빨강 30을 넣는다. 셋째 단계에서 색을 뒤집으면 빨강 20의 양쪽에 검정 10과 검정 30이 있다. 마지막으로 루트 20을 검정으로 바꾼다. 빈 자식은 생략했다.</desc>
+  <rect width="1000" height="630" rx="18" fill="#f1faf4"/>
+  <text x="500" y="38" text-anchor="middle" font-size="24" font-weight="700" fill="#174c38">insert(30): 삽입과 색상 복구</text>
+  <text x="500" y="66" text-anchor="middle" font-size="16" fill="#31554a">시작 트리에는 10, 20이 있습니다 · B = 검정, R = 빨강 · NIL 생략</text>
+  <g fill="#fff" stroke="#bfd7c7" stroke-width="2">
+    <rect x="20" y="85" width="460" height="230" rx="12"/><rect x="520" y="85" width="460" height="230" rx="12"/>
+    <rect x="20" y="345" width="460" height="230" rx="12"/><rect x="520" y="345" width="460" height="230" rx="12"/>
+  </g>
+  <g text-anchor="middle" font-size="18" font-weight="700" fill="#174c38">
+    <text x="250" y="115">① 시작: 30은 없음</text><text x="750" y="115">② 빈 위치에 30R 추가</text>
+    <text x="250" y="375">③ flip_colors(20)</text><text x="750" y="375">④ 루트를 검정으로 복구</text>
+  </g>
+  <g stroke="#668779" stroke-width="3" fill="none">
+    <path d="M250 166L200 225M750 166L700 225M750 166L800 225"/>
+    <path d="M250 426L200 485M250 426L300 485M750 426L700 485M750 426L800 485"/>
+  </g>
+  <g fill="#253b37" stroke="#162b26" stroke-width="2">
+    <circle cx="250" cy="160" r="24"/><circle cx="750" cy="160" r="24"/>
+    <circle cx="200" cy="490" r="24"/><circle cx="300" cy="490" r="24"/>
+    <circle cx="750" cy="420" r="24"/><circle cx="700" cy="490" r="24"/><circle cx="800" cy="490" r="24"/>
+  </g>
+  <g fill="#bf3e3e" stroke="#922929" stroke-width="2">
+    <circle cx="200" cy="230" r="24"/><circle cx="700" cy="230" r="24"/><circle cx="800" cy="230" r="24"/>
+    <circle cx="250" cy="420" r="24"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-size="15" font-weight="700">
+    <text x="250" y="165">20B</text><text x="200" y="235">10R</text>
+    <text x="750" y="165">20B</text><text x="700" y="235">10R</text><text x="800" y="235">30R</text>
+    <text x="250" y="425">20R</text><text x="200" y="495">10B</text><text x="300" y="495">30B</text>
+    <text x="750" y="425">20B</text><text x="700" y="495">10B</text><text x="800" y="495">30B</text>
+  </g>
+  <g text-anchor="middle" font-size="16" fill="#31554a">
+    <text x="250" y="292">20과 비교해 오른쪽으로 이동</text><text x="750" y="292">양쪽 자식이 빨강</text>
+    <text x="250" y="552">부모와 두 자식의 색 반전</text><text x="750" y="552">중위 순회: 10 → 20 → 30</text>
+    <text x="500" y="608">②와 ③은 복구 중인 중간 상태입니다.</text>
+  </g>
+</svg>
