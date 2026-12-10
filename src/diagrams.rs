@@ -1,6 +1,7 @@
 // Only these bundled images may be rendered or served by the site.
 pub fn get(path: &str) -> Option<&'static str> {
     match path {
+        "/assets/cozysoft-logo.svg" => Some(include_str!("../assets/cozysoft-logo.svg")),
         "/assets/btree-map.svg" => Some(include_str!("btree-map.svg")),
         "/assets/vec.svg" => Some(include_str!("diagrams/vec.svg")),
         "/assets/vecdeque.svg" => Some(include_str!("diagrams/vecdeque.svg")),
